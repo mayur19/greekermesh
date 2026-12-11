@@ -1,0 +1,21 @@
+{
+  "machine": "Linux x86-64, 6 cores, 32 GB RAM, no GPU, no containers, offline",
+  "note": "Budgets count only on the full profile and only on the machine above. Product budgets stay PENDING until the code they time exists. Multi-process numbers come from local worker processes and are never presented as physical multi-machine results (ENV-012).",
+  "budgets": [
+    {"id": "B01", "name": "decode speed of the large reference network on one core, Q8 weights", "metric": "decode_tok_s", "op": ">=", "limit": 250, "unit": "tokens/s", "kind": "product"},
+    {"id": "B02", "name": "time to first token, 32-token input, 3-stage local pipeline", "metric": "ttft_ms", "op": "<=", "limit": 120, "unit": "ms", "kind": "product"},
+    {"id": "B03", "name": "aggregate decode throughput, 3 local workers, 16 concurrent sessions", "metric": "pipeline_tok_s", "op": ">=", "limit": 600, "unit": "tokens/s", "kind": "product"},
+    {"id": "B04", "name": "Q8 matrix-vector kernel, 4096 x 4096, one core", "metric": "qmatvec_q8_gmacs", "op": ">=", "limit": 8.0, "unit": "GMAC/s", "kind": "product"},
+    {"id": "B05", "name": "Q4 matrix-vector kernel, 4096 x 4096, one core", "metric": "qmatvec_q4_gmacs", "op": ">=", "limit": 6.0, "unit": "GMAC/s", "kind": "product"},
+    {"id": "B06", "name": "placement decision p99 over 1,000,000 snapshots", "metric": "scheduler_p99_ms", "op": "<=", "limit": 2.0, "unit": "ms", "kind": "product"},
+    {"id": "B07", "name": "durable ledger ingest rate over 10,000,000 events", "metric": "ledger_ingest_rate", "op": ">=", "limit": 500000, "unit": "events/s", "kind": "product"},
+    {"id": "B08", "name": "ingest and settle all 10,000,000 events across 500 windows", "metric": "settle_s", "op": "<=", "limit": 25.0, "unit": "s", "kind": "product"},
+    {"id": "B09", "name": "time from a worker kill to the next streamed token, with a spare", "metric": "recovery_s", "op": "<=", "limit": 2.0, "unit": "s", "kind": "product"},
+    {"id": "B10", "name": "verification re-execution overhead at the bar's catch rate", "metric": "verify_overhead", "op": "<=", "limit": 0.10, "unit": "fraction", "kind": "product"},
+    {"id": "B11", "name": "provider daemon resident memory when idle", "metric": "provider_idle_rss_mb", "op": "<=", "limit": 48, "unit": "MB", "kind": "product"},
+    {"id": "B12", "name": "coordinator cold start with 10,000 registered nodes", "metric": "coordinator_start_s", "op": "<=", "limit": 3.0, "unit": "s", "kind": "product"},
+    {"id": "B13", "name": "frame codec round trip, 64 KB activation frames", "metric": "frame_codec_gbs", "op": ">=", "limit": 1.5, "unit": "GB/s", "kind": "product"},
+    {"id": "B14", "name": "load and verify the large reference network (6 MB)", "metric": "weights_load_s", "op": "<=", "limit": 0.015, "unit": "s", "kind": "product"},
+    {"id": "B15", "name": "agreement reference speed (keeps full regeneration of 100,000 answers near one minute)", "metric": "ref_rate", "op": ">=", "limit": 1500, "unit": "requests/s", "kind": "meta"}
+  ]
+}

@@ -1,0 +1,17 @@
+[package]
+name = "gm_bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gm_common = { path = "../common" }
+gm_bars = { path = "../bars" }
+gm_frame = { path = "../frame" }
+gm_scheduler = { path = "../scheduler" }
+gm_pipeline = { path = "../pipeline" }
+gm_ledger = { path = "../ledger" }
+gm_verify = { path = "../verify" }
+gm_provider = { path = "../provider" }
+gm_registry = { path = "../registry" }

@@ -1,0 +1,16 @@
+[package]
+name = "gm_bars"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gm_common = { path = "../common" }
+gm_frame = { path = "../frame" }
+gm_scheduler = { path = "../scheduler" }
+gm_pipeline = { path = "../pipeline" }
+gm_verify = { path = "../verify" }
+gm_ledger = { path = "../ledger" }
+gm_provider = { path = "../provider" }
+gm_storage = { path = "../storage", default-features = false }
