@@ -1,0 +1,9 @@
+[package]
+name = "gm_catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gm_common = { path = "../common" }
