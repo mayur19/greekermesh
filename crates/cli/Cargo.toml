@@ -1,0 +1,23 @@
+[package]
+name = "gm_cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "gm"
+path = "src/main.rs"
+
+[features]
+default = ["sqlite"]
+sqlite = ["gm_storage/sqlite"]
+
+[dependencies]
+gm_common = { path = "../common" }
+gm_probe = { path = "../probe" }
+gm_catalog = { path = "../catalog" }
+gm_storage = { path = "../storage", default-features = false }
+gm_server = { path = "../server" }
+gm_bars = { path = "../bars" }
+gm_bench = { path = "../bench" }
