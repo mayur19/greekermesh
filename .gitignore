@@ -1,0 +1,7 @@
+target/
+data/
+node_modules/
+*.sock
+*.gmw
+engine/build/
+__pycache__/

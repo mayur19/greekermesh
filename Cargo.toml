@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/common",
+    "crates/frame",
+    "crates/probe",
+    "crates/catalog",
+    "crates/registry",
+    "crates/scheduler",
+    "crates/pipeline",
+    "crates/verify",
+    "crates/metering",
+    "crates/ledger",
+    "crates/provider",
+    "crates/storage",
+    "crates/server",
+    "crates/cli",
+    "crates/bars",
+    "crates/bench",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[profile.release]
+debug = 1

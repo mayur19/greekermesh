@@ -1,0 +1,15 @@
+[package]
+name = "gm_storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["sqlite"]
+# Link the system SQLite library. Build with --no-default-features to use
+# only the file journal.
+sqlite = []
+
+[dependencies]
+gm_common = { path = "../common" }
