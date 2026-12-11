@@ -1,0 +1,7 @@
+# SHA-256 of the three reference networks written by `gm gen networks`.
+# The generator uses only integer arithmetic, IEEE-754 add/multiply and
+# square root, so these values hold on any conforming machine. The
+# networks-deterministic self-test checks them.
+n0 8169f01613db3d1146f9692b94a5e94deee45fd4f0bbc76892564caea2d638d2
+n1 172f39d3373c383ba95c2e2572204a959e4c52acbfd005856b389ce0cfd699ee
+n2 7e782f02b0e61d309f2e0f99fbb0831cf0b5645ee40afdae776c27c3a84cf9ec
